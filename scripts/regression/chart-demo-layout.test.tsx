@@ -39,8 +39,11 @@ const stubRequire = (name: string) => {
 new Function('require', 'exports', output)(stubRequire, exports);
 assert.ok(exports.default);
 const html = renderToStaticMarkup(exports.default());
-assert.equal((html.match(/>本命<\/button>/g) ?? []).length, 1,
+assert.equal((html.match(/>Bản mệnh<\/button>/g) ?? []).length, 1,
   'generated chart must expose exactly one natal/time navigation, owned by ChartBoard');
+assert.match(html, />Quan Lộc<\/span>/, 'palace names should be displayed in Vietnamese');
+assert.match(html, />Phu Thê<\/span>/, 'all palace names should use their Vietnamese labels');
+assert.ok(chart.palaces.some(p => p.name === '官禄'), 'display translations must not change engine identifiers');
 const panelClass = html.match(/class="([^"]*card-glass[^"]*)"/g)?.find(x => x.includes('flex-col')) ?? '';
 assert.ok(panelClass.includes('h-[min(44rem,80dvh)]'), 'panel must have a viewport-bounded height');
 assert.ok(panelClass.includes('min-h-0') && panelClass.includes('min-w-0'));

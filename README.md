@@ -12,6 +12,20 @@
 
 </div>
 
+## Nguồn gốc và cập nhật
+
+Đây là bản sao có chỉnh sửa của [Renhuai123/ziwei-doushu](https://github.com/Renhuai123/ziwei-doushu), bao gồm phần Việt hóa giao diện. Bản này được bắt đầu từ commit gốc `51899f9` trên nhánh `main`; lịch sử Git của dự án gốc được giữ lại.
+
+Sau khi clone bản sao này, thêm repo gốc làm `upstream` để kiểm tra các cập nhật:
+
+```bash
+git remote add upstream https://github.com/Renhuai123/ziwei-doushu.git
+git fetch upstream
+git log --oneline HEAD..upstream/main
+```
+
+Xem xét các thay đổi và xử lý xung đột trước khi hợp nhất `upstream/main`; không tự động ghi đè các tùy chỉnh của bản này. Mã nguồn và từng phần dữ liệu vẫn theo các giấy phép tương ứng trong mục License.
+
 ## 一、项目背景与现状
 
 倪海厦先生在《天纪》中为后人留下了一部珍贵的紫微斗数教学实录。他以一张张命盘阐释古籍中言简意深的星诀，讲清星曜如何相会、宫位如何呼应，以及同样的格局为何会有不同的判断。
