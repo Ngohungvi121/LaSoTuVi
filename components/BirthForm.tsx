@@ -7,6 +7,8 @@ import { useTheme } from '@/components/ThemeProvider';
 import { PROVINCES } from '@/lib/ziwei/cities';
 import { formToBirthInfo, formToTrueSolarTime } from '@/lib/ziwei/share';
 import { vietnameseTerm } from '@/lib/ziwei/vietnamese';
+import { vietnameseLocation } from '@/lib/ziwei/location-labels';
+import { VIETNAM_LOCATION } from '@/lib/ziwei/vietnam-locations';
 
 export interface BirthFormState {
   name: string;
@@ -107,7 +109,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   const summaryText = showSummary
     ? [
         `${d}/${m}/${y}`,
-        form.city || (form.province ? form.province : ''),
+        vietnameseLocation(form.city || form.province),
         form.unknownTime ? 'Không rõ giờ sinh' : `Giờ ${vietnameseTerm(SHICHEN_NAMES[branch])}`,
         form.gender === 'male' ? 'Nam' : 'Nữ',
       ].filter(Boolean).join(' · ')
@@ -287,9 +289,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onFocus={e => { e.target.style.borderColor = focusBorder; }}
             onBlur={e => { e.target.style.borderColor = inputBorder; }}
           >
-            <option value="">Tỉnh / thành phố Trung Quốc</option>
+            <option value="">Việt Nam / tỉnh, thành Trung Quốc</option>
             {PROVINCES.map(p => (
-              <option key={p.name} value={p.name}>{p.name}</option>
+              <option key={p.name} value={p.name}>{vietnameseLocation(p.name)}</option>
             ))}
           </select>
           <select
@@ -300,9 +302,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onFocus={e => { e.target.style.borderColor = focusBorder; }}
             onBlur={e => { e.target.style.borderColor = inputBorder; }}
           >
-            <option value="">{form.province ? 'Thành phố' : 'Chọn tỉnh trước'}</option>
+            <option value="">{form.province ? 'Chọn địa điểm' : 'Chọn khu vực trước'}</option>
             {cityList.map(c => (
-              <option key={c.name} value={c.name}>{c.name}</option>
+              <option key={c.name} value={c.name}>{vietnameseLocation(c.name)}</option>
             ))}
           </select>
         </div>
@@ -315,7 +317,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               exit={{ opacity: 0 }}
               style={{ fontSize: '10px', color: isDark ? 'rgba(180,210,235,0.85)' : 'rgba(100,70,10,0.5)', marginTop: '5px' }}
             >
-              {form.city || '(chọn thành phố)'} · Kinh độ {form.longitude.toFixed(1)}°E · Hiệu chỉnh {offsetMin > 0 ? '+' : ''}{offsetMin} phút{solarTime.dateValid ? ' (bao gồm phương trình thời gian)' : ''}
+              {form.city ? vietnameseLocation(form.city) : '(chọn địa điểm)'} · Kinh độ xấp xỉ {form.longitude.toFixed(2)}°E · Hiệu chỉnh {offsetMin > 0 ? '+' : ''}{offsetMin} phút{solarTime.dateValid ? ' (bao gồm phương trình thời gian)' : ''}
             </motion.p>
           ) : (
             <motion.p
@@ -329,11 +331,19 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             </motion.p>
           )}
         </AnimatePresence>
+        <p style={{ fontSize: '10px', color: labelClr, marginTop: '5px' }}>
+          {form.province === VIETNAM_LOCATION
+            ? 'Việt Nam: chọn theo 63 tỉnh, thành trước tháng 7/2025; kinh độ lấy gần trung tâm ghi trong ngoặc. Múi giờ cố định UTC+7, không tự tính múi giờ lịch sử.'
+            : 'Tên địa điểm Trung Quốc được phiên âm Hán-Việt gần đúng; kinh độ chỉ mang tính tham khảo.'}
+        </p>
       </div>
 
       {/* ── 出生时间 ── */}
       <div style={{ marginBottom: '16px' }}>
-        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>Giờ sinh (giờ Bắc Kinh, UTC+8)</label>
+        <label style={{ display: 'block', fontSize: '11px', color: labelClr, marginBottom: '6px', letterSpacing: '0.05em' }}>
+          {!form.province ? 'Giờ sinh (không hiệu chỉnh giờ mặt trời)'
+            : form.province === VIETNAM_LOCATION ? 'Giờ sinh (giờ Việt Nam, UTC+7)' : 'Giờ sinh (giờ Bắc Kinh, UTC+8)'}
+        </label>
         <div style={{ borderRadius: '14px', padding: '12px', background: panelBg, border: `1px solid ${panelBorder}`, opacity: form.unknownTime ? 0.45 : 1, pointerEvents: form.unknownTime ? 'none' : 'auto', transition: 'opacity 0.2s' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
             <select

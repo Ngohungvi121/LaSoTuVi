@@ -5,6 +5,7 @@ import PalaceCell from '../../components/PalaceCell';
 import { generateChart } from '../../lib/ziwei/algorithm';
 import type { BirthInfo } from '../../lib/ziwei/types';
 import { vietnameseTerm } from '../../lib/ziwei/vietnamese';
+import { AiContent } from '../../components/InsightPanel';
 
 // The repository preserves JSX for Next; tsx's standalone runner uses the
 // classic JSX transform, which expects React as a global during SSR.
@@ -35,4 +36,10 @@ const html = renderToStaticMarkup(React.createElement(PalaceCell, {
 }));
 assert.match(html, /测试杂耀\[Miếu\]/, 'minor star brightness should be visible');
 assert.match(html, />Lộc<\//, 'minor star sihua should be visible when present');
+const aiHtml = renderToStaticMarkup(React.createElement(AiContent, { text: '### 1. Cung Mệnh\n**Cự Môn** tọa Mệnh.' }));
+assert.ok(aiHtml.includes('1. Cung Mệnh'));
+assert.ok(!aiHtml.includes('###'));
+assert.match(aiHtml, /<strong[^>]*>Cự Môn<\/strong>/);
+const unknownHtml = renderToStaticMarkup(React.createElement(AiContent, { text: '未知术语' }));
+assert.ok(unknownHtml.includes('Một số thuật ngữ chưa được Việt hóa'));
 console.log(`PalaceCell renders all stars in ${samples.length} charts, including ${minorCount} minor stars`);

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import BirthForm from '@/components/BirthForm';
 import ChartBoard from '@/components/ChartBoard';
 import InsightPanel from '@/components/InsightPanel';
@@ -24,6 +25,7 @@ export default function ChartPage() {
   if (!chart) {
     return (
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
+        <Link href="/settings" style={{ float: 'right', color: 'var(--ac)', fontSize: 14 }}>⚙ Cài đặt AI</Link>
         <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>Lập lá số Tử Vi</h1>
         <p style={{ color: '#888', marginBottom: 32, fontSize: 14, lineHeight: 1.7 }}>
           Nhập thông tin ngày giờ sinh để lập lá số.
@@ -38,6 +40,7 @@ export default function ChartPage() {
   // ── 已起盘：命盘 + 解读 ──
   return (
     <main style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px' }}>
+      <Link href="/settings" style={{ float: 'right', color: 'var(--ac)', fontSize: 14 }}>⚙ Cài đặt AI</Link>
       <button
         type="button"
         onClick={() => { setChart(null); setSelectedPalace(null); }}

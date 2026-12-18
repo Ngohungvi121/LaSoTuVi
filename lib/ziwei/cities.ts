@@ -1,3 +1,5 @@
+import { VIETNAM_PROVINCE } from './vietnam-locations';
+
 export interface CityInfo {
   name: string;
   longitude: number; // degrees East
@@ -14,6 +16,7 @@ export interface ProvinceInfo {
 //   打开地点选择框时才动态加载（lib/ziwei/county-data.ts）。区县选中后城市字段存成「地级市·区县」，
 //   见 lib/ziwei/county-label.ts。省直辖县级单位（仙桃、海南各市县、新疆兵团各市）仍是本表的市一级。
 export const PROVINCES: ProvinceInfo[] = [
+  VIETNAM_PROVINCE,
   // ─── 直辖市 ───────────────────────────────────────────
   {
     name: '北京市',

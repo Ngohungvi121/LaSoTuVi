@@ -40,10 +40,29 @@ const TERMS: Record<string, string> = {
   '博士': 'Bác Sĩ', '力士': 'Lực Sĩ', '青龙': 'Thanh Long', '将军': 'Tướng Quân',
   '奏书': 'Tấu Thư', '飞廉': 'Phi Liêm', '喜神': 'Hỷ Thần', '大耗': 'Đại Hao',
   '伏兵': 'Phục Binh',
+  '阳男': 'Dương nam', '阴男': 'Âm nam', '阳女': 'Dương nữ', '阴女': 'Âm nữ',
+  '化': 'Hóa', '空宫': 'Vô chính diệu',
 };
 
 export function vietnameseTerm(value: string): string {
-  return TERMS[value] ?? value;
+  return Object.prototype.hasOwnProperty.call(TERMS, value) ? TERMS[value] : value;
+}
+
+const TERM_KEYS = Object.keys(TERMS).sort((a, b) => b.length - a.length);
+
+/** Translate only complete sequences of known terms, never guessing unknown text. */
+export function vietnameseAstrologyText(value: string): string {
+  return value.replace(/[\u3400-\u9fff]+/gu, sequence => {
+    const translated: string[] = [];
+    let remaining = sequence;
+    while (remaining) {
+      const match = TERM_KEYS.find(term => remaining.startsWith(term));
+      if (!match) return sequence;
+      translated.push(TERMS[match]);
+      remaining = remaining.slice(match.length);
+    }
+    return translated.join(' ');
+  });
 }
 
 export function vietnameseStemBranch(stem: string, branch: string): string {

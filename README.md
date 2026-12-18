@@ -26,6 +26,22 @@ git log --oneline HEAD..upstream/main
 
 Xem xét các thay đổi và xử lý xung đột trước khi hợp nhất `upstream/main`; không tự động ghi đè các tùy chỉnh của bản này. Mã nguồn và từng phần dữ liệu vẫn theo các giấy phép tương ứng trong mục License.
 
+### Chọn nơi sinh
+
+Chọn **Việt Nam** rồi chọn tỉnh/thành trong danh sách 63 đơn vị trước tháng 7/2025. Kinh độ là giá trị xấp xỉ tại trung tâm được ghi trong ngoặc, không phải tọa độ chính xác của toàn tỉnh; dữ liệu vị trí lấy từ [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Tên địa điểm Trung Quốc được phiên âm Hán-Việt tự động và có thể cần đối chiếu.
+
+Giờ sinh Việt Nam được tính theo múi giờ cố định UTC+7; địa điểm Trung Quốc vẫn dùng UTC+8 như bản gốc. Ứng dụng không tự xử lý các múi giờ lịch sử hoặc giờ mùa hè; nếu giờ khai sinh thuộc thời kỳ có múi giờ khác, cần quy đổi ngày giờ sang UTC+7 (Việt Nam) hoặc UTC+8 (Trung Quốc) trước khi nhập. Để trống nơi sinh nếu không muốn hiệu chỉnh giờ mặt trời.
+
+### Cài đặt và luận giải bằng AI
+
+1. Tại trang lập lá số, chọn **Cài đặt AI**, thêm nhà cung cấp, chọn định dạng Gemini hoặc OpenAI-compatible, nhập Base URL, model và API key. Với Gemini, tạo key tại [Google AI Studio](https://aistudio.google.com/apikey), dùng Base URL `https://generativelanguage.googleapis.com/v1beta`. Với OpenAI-compatible, nhập URL gốc có phiên bản, ví dụ `https://api.openai.com/v1`; ứng dụng tự thêm `/chat/completions`. Hỗ trợ HTTPS và HTTP trên localhost.
+2. Lưu và chọn nhà cung cấp muốn dùng. Key Gemini trong `.env.local` vẫn được giữ nguyên và có thể chọn lại trong danh sách. API key lưu từ giao diện nằm **chưa mã hóa** trong `.ai-providers.local.json`, được Git bỏ qua; người có quyền đọc tệp trên máy có thể xem key. Không chia sẻ tệp hoặc đưa lên GitHub.
+3. Lập lá số rồi chọn **Đồng ý và bắt đầu luận giải**. Mỗi yêu cầu có thể phát sinh phí. Dữ liệu lá số (gồm ngày sinh, giờ chi, giới tính và các cung sao) cùng câu hỏi được gửi tới nhà cung cấp đã chọn; tên, tỉnh/thành và kinh độ không được đưa vào dữ liệu lá số gửi đi. Thông tin tự viết trong câu hỏi vẫn được gửi. Kiểm tra giá và chính sách dữ liệu của nhà cung cấp; với Gemini, xem [giá](https://ai.google.dev/gemini-api/docs/pricing) và [điều khoản dữ liệu](https://ai.google.dev/gemini-api/terms).
+
+API này chỉ dành cho sử dụng cá nhân trên máy cục bộ. Chạy máy chủ chỉ trên loopback; không xuất bản công khai khi chưa bổ sung xác thực, cách ly key, kiểm soát địa chỉ kết nối và giới hạn sử dụng. Kết quả AI chỉ để tham khảo, không phải chẩn đoán hay tư vấn chuyên môn. Bản này không bao gồm dữ liệu hoặc prompt luận giải riêng của dự án gốc; `/api/heming` vẫn chưa được triển khai.
+
+Dữ liệu cung, sao và địa chi được chuyển sang tiếng Việt trước khi gửi AI. Nếu AI vẫn trả về thuật ngữ chưa được nhận diện, ứng dụng sẽ giữ nguyên và cảnh báo thay vì tự đoán nghĩa; hãy đối chiếu thông tin trên lá số.
+
 ## 一、项目背景与现状
 
 倪海厦先生在《天纪》中为后人留下了一部珍贵的紫微斗数教学实录。他以一张张命盘阐释古籍中言简意深的星诀，讲清星曜如何相会、宫位如何呼应，以及同样的格局为何会有不同的判断。

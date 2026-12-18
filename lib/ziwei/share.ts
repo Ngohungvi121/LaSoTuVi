@@ -1,12 +1,13 @@
 import type { BirthFormState } from '@/components/BirthForm';
 import type { BirthInfo } from './types';
 import { calculateTrueSolarTime, resolveZiweiDayOffset, shiftGregorianDate } from './true-solar-time';
+import { VIETNAM_LOCATION } from './vietnam-locations';
 
 function isValidLongitude(longitude: number): boolean {
   return longitude >= -180 && longitude <= 180;
 }
 
-/** 表单预览和提交共用：北京时间 + 经度修正 + 出生日期对应的均时差。 */
+/** Preview and submission use the same local standard time and longitude correction. */
 export function formToTrueSolarTime(form: Pick<BirthFormState, 'year' | 'month' | 'day' | 'clockHour' | 'clockMinute' | 'province' | 'longitude'>) {
   return calculateTrueSolarTime({
     year: parseInt(form.year) || 0,
@@ -15,6 +16,7 @@ export function formToTrueSolarTime(form: Pick<BirthFormState, 'year' | 'month' 
     clockHour: parseInt(form.clockHour) || 0,
     clockMinute: parseInt(form.clockMinute) || 0,
     longitude: form.province ? form.longitude : undefined,
+    utcOffsetMinutes: form.province === VIETNAM_LOCATION ? 420 : 480,
   });
 }
 

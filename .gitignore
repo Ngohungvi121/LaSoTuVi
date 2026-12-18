@@ -2,6 +2,7 @@ node_modules/
 .next/
 .vercel/
 .env*
+.ai-providers.local.json*
 !.env.example
 dist/
 *.tsbuildinfo
